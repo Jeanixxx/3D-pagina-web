@@ -1,7 +1,7 @@
 // Arma el sitio en _site/ uniendo src/layout.html con cada página: node scripts/build.mjs
 import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import { PRODUCTS, WHATSAPP } from '../js/data.js';
-import { cardHTML, waLink } from '../js/catalog.js';
+import { cardHTML, listHTML, waLink } from '../js/catalog.js';
 
 const BASE = '/3D-pagina-web/';
 const layout = readFileSync('src/layout.html', 'utf8');
@@ -15,7 +15,9 @@ const section = (file) => (file === 'laser.html' || file.startsWith('producto-')
 
 function page(file, title, description, content) {
   const values = {
-    title, description, content, file,
+    title, description, content,
+    // El enlace de saltar usa solo el ancla para no recargar; la 404 necesita su nombre por la base fija.
+    skip: file === '404.html' ? file : '',
     // La 404 se sirve desde cualquier ruta, así que necesita una base fija.
     base: file === '404.html' ? `<base href="${BASE}">\n` : '',
   };
@@ -29,9 +31,9 @@ const laser = PRODUCTS.filter((p) => p.category === 'Corte láser');
 const impresos = PRODUCTS.filter((p) => p.category !== 'Corte láser');
 
 const blocks = {
-  productos: PRODUCTS.map(cardHTML).join('\n'),
+  productos: listHTML(PRODUCTS),
   destacados: [...impresos.slice(0, 2), ...laser.slice(0, 2)].map(cardHTML).join('\n'),
-  laser: laser.map(cardHTML).join('\n'),
+  laser: listHTML(laser),
   categorias: [...new Set(PRODUCTS.map((p) => p.category))].map((c) => `<option>${c}</option>`).join(''),
 };
 
@@ -56,7 +58,7 @@ for (const p of PRODUCTS) {
     <p>${precio}</p>
     ${p.nota ? `<p><small>${p.nota}: tu pieza puede verse distinta.</small></p>` : ''}
     <p class="acciones"><a class="btn" href="cotizar.html?producto=${p.slug}">Cotizar este producto</a>
-    <a href="${waLink(WHATSAPP, `Hola, quiero cotizar: ${p.name}`)}">Preguntar por WhatsApp</a></p>
+    <a class="btn borde" href="${waLink(WHATSAPP, `Hola, quiero cotizar: ${p.name}`)}">Preguntar por WhatsApp</a></p>
   </div>
 </section>
 <section class="wrap">

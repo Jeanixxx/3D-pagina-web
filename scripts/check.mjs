@@ -44,6 +44,9 @@ const demo = [['Llavero personalizado', 'Regalos'], ['Maceta', 'Decoración'], [
   .map(([name, category]) => ({ name, category, description: '' }));
 for (const q of ['DECORACION', 'llaveros', 'macetas', 'personalizado llavero', 'celular soporte'])
   assert.equal(filterProducts(demo, q, '').length, 1, `Búsqueda: ${q}`);
+const navidad = [{ name: 'Esfera', category: 'Corte láser', description: 'Adorno navideño.', keywords: 'navidad' }];
+for (const q of ['adornos navideños', 'navideña', 'navidad'])
+  assert.equal(filterProducts(navidad, q, '').length, 1, `Búsqueda: ${q}`);
 assert.equal(filterProducts(demo, '', 'Regalos').length, 1);
 assert.equal(filterProducts(demo, 'zzzz', '').length, 0);
 assert.equal(waLink('52', 'a b'), 'https://wa.me/52?text=a%20b');

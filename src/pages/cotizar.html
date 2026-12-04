@@ -5,7 +5,7 @@
     <h1>Cotiza tu pieza</h1>
     <p>Llena lo que sepas. Al enviar se abre WhatsApp con el mensaje listo y tú decides si lo mandas. Esta página no guarda tus datos.</p>
     <form id="cotizar" class="formulario">
-      <label>¿Qué pieza necesitas? <input name="pieza" required></label>
+      <label>¿Qué pieza necesitas? <input name="pieza" required pattern=".*\S.*"></label>
       <div class="par">
         <label>Tu nombre <input name="nombre" autocomplete="name"></label>
         <label>Color <input name="color"></label>
@@ -17,5 +17,5 @@
     <p id="enviado" role="status" hidden>¿No se abrió WhatsApp? <a target="_blank" rel="noopener">Abrir el mensaje</a></p>
     <noscript><p><a href="https://wa.me/529622582750">Escríbenos por WhatsApp</a></p></noscript>
   </div>
-  <img class="lateral" src="assets/canva/portada-impresora.webp" alt="" width="900" height="678">
+  <img class="lateral" loading="lazy" src="assets/canva/portada-impresora.webp" alt="" width="900" height="678">
 </section>
