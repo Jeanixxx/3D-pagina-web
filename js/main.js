@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 
 // El menú se cierra al volver atrás, al girar el equipo y cuando el foco sale de la cabecera.
 const menu = $('menu');
-const closeMenu = () => menu.togglePopover?.(false);
+const closeMenu = () => { menu.togglePopover?.(false); $('mas').togglePopover?.(false); };
 addEventListener('pagehide', closeMenu);
 matchMedia('(min-width: 900px)').addEventListener('change', closeMenu);
 document.querySelector('.cabecera').addEventListener('focusout', (e) => {

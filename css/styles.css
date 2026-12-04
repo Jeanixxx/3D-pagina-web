@@ -42,6 +42,12 @@ section.angosto { max-width: 760px; }
 #menu a:not(.btn) { padding: .85rem .25rem; border-bottom: 1px solid var(--linea-oscura); }
 #menu a[aria-current]:not(.btn) { color: var(--turquesa); }
 #menu .btn { justify-content: center; margin-top: 1rem; }
+.menu::before, .mas::before { content: ""; display: inline-block; width: 18px; height: 2px; background: currentColor; box-shadow: 0 -6px currentColor, 0 6px currentColor; vertical-align: middle; }
+.menu::before { margin-right: .6rem; }
+/* En celular la presentación va dentro del menú; en computadora, en su propio botón de hamburguesa. */
+.mas { display: none; width: 44px; height: 44px; border: 1px solid var(--borde-oscuro); border-radius: var(--radio-s); background: none; color: var(--blanco); cursor: pointer; }
+#mas { position: fixed; inset: 68px max(1rem, 50% - 570px) auto auto; margin: 0; padding: .5rem; border: 0; border-radius: var(--radio-s); background: var(--marino-2); box-shadow: 0 16px 30px var(--sombra); }
+#mas a { display: block; padding: .75rem 1rem; color: var(--blanco); font-weight: 600; text-decoration: none; }
 /* Navegador sin popover: el menú queda siempre visible dentro de la cabecera. */
 @supports not selector(:popover-open) {
   .menu { display: none; }
@@ -220,8 +226,9 @@ summary:hover { color: var(--morado); }
 @media (min-width: 900px) {
   .marca img { height: 36px; }
   .cabecera .wrap, #menu { flex-wrap: wrap; }
-  .menu { display: none; }
-  #menu { position: static; display: flex; max-height: none; align-items: center; gap: clamp(.9rem, 1.6vw, 2rem); padding: 0; background: none; box-shadow: none; overflow: visible; }
+  .menu, #menu .solo-movil { display: none; }
+  .mas { display: block; }
+  #menu { position: static; display: flex; max-height: none; align-items: center; gap: clamp(.7rem, 1.4vw, 2rem); padding: 0; background: none; box-shadow: none; overflow: visible; }
   #menu a:not(.btn) { padding: .5rem 0; border-bottom: 3px solid transparent; }
   #menu a[aria-current]:not(.btn) { border-color: var(--naranja); color: var(--blanco); }
   #menu .btn { margin: 0; }

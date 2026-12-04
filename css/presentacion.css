@@ -1,34 +1,93 @@
-/* Se usa en tableta, laptop, TV o celular: todo cabe en una pantalla. */
-.presentacion { height: 100dvh; overflow: hidden; }
-.presentacion main { min-height: 0; }
-.lamina { display: none; flex-direction: column; align-items: center; justify-content: safe center; gap: 2vmin; height: 100%; padding: 3vmin; overflow: auto; text-align: center; animation: entra .4s ease-out; }
-.lamina.activa { display: flex; }
-.lamina h2 { margin: 0; font-size: clamp(1.5rem, 6vmin, 4rem); }
-.lamina p { margin: 0; font-size: clamp(1rem, 3.5vmin, 2rem); }
-.portada-p h1 { margin: 0; }
-.portada-p h1 img { width: min(80vw, 70vmin); }
-.dragon { width: min(80vw, 52vmin); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); }
-.fotos { display: flex; flex: 1; justify-content: center; gap: 2vmin; width: 100%; min-height: 0; }
-.fotos figure { display: flex; flex: 1; flex-direction: column; min-width: 0; max-width: 60vmin; margin: 0; }
-.fotos img { flex: 1; width: 100%; min-height: 0; object-fit: contain; }
-.fotos figcaption { font-size: clamp(.85rem, 2.6vmin, 1.5rem); }
-.lamina video { flex: 1; width: 100%; min-height: 0; object-fit: contain; }
-.cuatro, .lista, .packs ul { margin: 0; padding: 0; list-style: none; text-align: left; font-size: clamp(1rem, 3vmin, 1.8rem); }
-.cuatro li, .packs li { position: relative; margin-block: 1.5vmin; padding-left: 2.4em; }
-.cuatro li::before, .packs li::before { content: ""; position: absolute; left: 0; top: .15em; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--bobina); border: .35em solid var(--marino-2); outline: 2px solid var(--bobina); }
-.cuatro b, .packs b { display: block; }
-.lista li { margin-block: 2vmin; }
-.packs { flex: 0 1 auto; align-items: stretch; }
-.packs article { flex: 1; max-width: 40rem; padding: 3vmin; border-radius: var(--radio); background: var(--marino-2); text-align: left; }
-.packs h3 { font-size: clamp(1.2rem, 4vmin, 2.4rem); }
-.packs ul { font-size: clamp(.9rem, 2.4vmin, 1.5rem); }
-.qr img { flex: 0 1 auto; max-height: 55vmin; }
-.controles { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; padding: .5rem; }
-.controles button, .controles a { min-height: 44px; padding: 0 1rem; display: inline-flex; align-items: center; border: 1px solid var(--borde-oscuro); border-radius: var(--radio-s); background: none; color: var(--blanco); font: 600 .95rem system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+/* Cartel a pantalla completa: cada lámina toma un color de las bobinas del logo. */
+@font-face { font-family: Display; src: url(../assets/fonts/display.woff2) format("woff2"); font-weight: 200 800; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; overflow: hidden; background: #07172e; color: #fff; font: 600 clamp(1rem, 2.4vmin, 1.5rem)/1.3 system-ui, sans-serif; }
+main { height: 100%; }
+img, video { display: block; }
+h1, h2, h3, p, figure, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h2, h3, p { font-family: Display, system-ui, sans-serif; font-weight: 800; line-height: .95; letter-spacing: -.02em; text-wrap: balance; }
+h2 { position: relative; z-index: 2; font-size: clamp(2.4rem, 10vmin, 8rem); }
+.lamina { position: relative; display: none; flex-direction: column; gap: 3vmin; height: 100%; padding: 4vmin 4vmin 9vmin; overflow: hidden; background: var(--fondo); }
+.lamina.activa { display: flex; animation: entra .7s cubic-bezier(.2, .8, .2, 1); }
+.filamento { position: absolute; inset: auto 0 6vmin; width: 100%; height: 40%; fill: none; stroke: #ffffff59; stroke-width: 1.4vmin; stroke-linecap: round; pointer-events: none; }
+.filamento path { vector-effect: non-scaling-stroke; }
+.activa .filamento path { stroke-dasharray: 1; animation: extruir 5s ease-out both; }
+
+.inicio { align-items: center; justify-content: center; text-align: center; }
+.dragon { position: relative; width: min(90vw, 56vmin); -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent); mask-image: radial-gradient(closest-side, #000 72%, transparent); animation: flota 4s ease-in-out infinite; }
+.inicio h1 img { position: relative; width: min(88vw, 80vmin); }
+.inicio p { font-size: clamp(1.4rem, 4.5vmin, 3rem); }
+
+.oficios { justify-content: center; color: #07172e; }
+.oficios h2 { max-width: 14ch; }
+.oficios ul { position: relative; display: flex; flex-wrap: wrap; gap: 4vmin; }
+.oficios li { display: grid; justify-items: center; font-size: clamp(1.1rem, 3vmin, 2rem); animation: cae .7s calc(var(--i) * .25s) cubic-bezier(.3, 1.4, .5, 1) both; }
+.oficios b { font: 800 clamp(1.4rem, 4vmin, 2.6rem) Display, system-ui; }
+/* bobina vista de frente, girando */
+.oficios i { width: 18vmin; height: 18vmin; margin-bottom: 1vmin; border-radius: 50%; background: radial-gradient(closest-side, #fff 0 14%, #07172e 15% 34%, transparent 35% 78%, #07172e 79% 98%, transparent), repeating-conic-gradient(var(--bobina) 0 40deg, #ffffffb0 41deg 46deg, var(--bobina) 47deg 60deg); animation: gira 6s linear infinite; }
+
+.cortes { display: flex; flex: 1; gap: 1.2vmin; min-height: 0; margin: 0 -4vmin; padding: 0 2vmin; }
+.cortes figure { position: relative; flex: 1; min-width: 0; overflow: hidden; clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%); }
+.cortes figure + figure { margin-left: -6%; }
+.cortes img { width: 100%; height: 100%; object-fit: cover; }
+.activa .cortes figure { animation: sube .8s cubic-bezier(.2, .8, .2, 1) both; }
+.activa .cortes figure:nth-child(2) { animation-delay: .18s; }
+.activa .cortes figure:nth-child(3) { animation-delay: .36s; }
+.activa .cortes img { animation: acerca 9s ease-out both; }
+.cortes figcaption { position: absolute; inset: auto 0 0; padding: 6vmin 4% 2vmin 8%; background: linear-gradient(transparent, #07172ee6); font: 800 clamp(.95rem, 3.2vmin, 2.2rem)/1.05 Display, system-ui; }
+
+.cine { padding: 0; }
+.cine video { width: 100%; height: 100%; object-fit: contain; }
+.cine h2 { position: absolute; left: 4vmin; bottom: 10vmin; max-width: 8ch; text-shadow: 0 .4vmin 2vmin #000c; }
+.cine .filamento { z-index: 1; }
+
+.pegatinas { justify-content: center; align-items: center; text-align: center; color: #07172e; }
+.pegatinas div { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 3vmin; max-width: 110vmin; }
+.pegatinas span { padding: .2em .5em; border: 1.2vmin solid #fff; border-radius: .5em; background: #e96f1a; font: 800 clamp(1.8rem, 8vmin, 6rem)/1 Display, system-ui; box-shadow: 0 1.5vmin 2.5vmin #07172e66; rotate: -5deg; animation: pega .5s calc(var(--i) * .3s) cubic-bezier(.3, 1.6, .5, 1) both; }
+.pegatinas span:nth-child(2n) { background: #fff; rotate: 4deg; }
+.pegatinas span:nth-child(3n) { background: #7e479a; color: #fff; rotate: -2deg; }
+
+.paquetes-p { justify-content: center; }
+.paquetes-p > div { position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 4vmin; }
+.paquetes-p article { border-top: 1vmin solid #fff; padding-top: 2vmin; }
+.paquetes-p h3 { margin-bottom: 2vmin; font-size: clamp(1.8rem, 6vmin, 4rem); }
+.paquetes-p li { margin-block: 1.2vmin; padding-left: 1.8em; text-indent: -1.8em; }
+.paquetes-p li::before { content: ""; display: inline-block; width: 1em; height: 1em; margin-right: .8em; border: .2em solid #fff; border-radius: 50%; background: var(--bobina); vertical-align: -.1em; }
+.paquetes-p b { font-weight: 800; }
+
+.final { align-items: center; justify-content: center; text-align: center; color: #07172e; }
+.final > div { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 5vmin; }
+.final figure img { width: min(38vmin, 42vw); height: auto; border: 1vmin solid #fff; background: #fff; }
+.final p { position: relative; font-size: clamp(1.1rem, 3.4vmin, 2.2rem); line-height: 1.15; max-width: 30ch; }
+
+.avance { position: fixed; left: 0; bottom: 0; width: 100%; height: 1vmin; background: #fff; transform-origin: left; animation: avanza var(--dura, 8s) linear both; }
+.controles { position: fixed; z-index: 5; left: 50%; bottom: 2vmin; translate: -50%; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem; width: max-content; max-width: 96vw; padding: .4rem; border-radius: 12px; background: #07172ee6; transition: opacity .3s; }
+.controles button, .controles a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border: 1px solid #ffffff66; border-radius: 8px; background: none; color: #fff; font: 600 .95rem system-ui; text-decoration: none; cursor: pointer; }
+.controles span { padding-inline: .4rem; font-size: .9rem; }
+/* Los controles se esconden solos para que el puesto vea solo el cartel. */
+.quieto .controles:not(:focus-within) { opacity: 0; pointer-events: none; }
+.quieto { cursor: none; }
+.pausado *, .pausado .avance { animation-play-state: paused !important; }
+:focus-visible { outline: 3px solid #1db4ab; outline-offset: 2px; }
+
 @media (orientation: portrait) {
-  .fotos { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); }
-  .fotos.packs, .fotos.qr { display: flex; flex-direction: column; align-items: center; }
-  .fotos.qr img { max-height: 28dvh; }
+  h2 { font-size: clamp(2.4rem, 12vw, 5rem); }
+  .cortes { flex-direction: column; margin: 0 -4vmin; padding: 0; }
+  .cortes figure { clip-path: polygon(0 8%, 100% 0, 100% 92%, 0 100%); min-height: 0; }
+  .cortes figure + figure { margin: -5% 0 0; }
+  .cortes figcaption { font-size: 1.1rem; padding-bottom: 9%; }
+  .oficios ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .oficios i { width: 30vw; height: 30vw; }
+  .paquetes-p { font-size: .9rem; gap: 2vmin; }
 }
-@keyframes entra { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .lamina { animation: none; } }
+@keyframes entra { from { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+@keyframes extruir { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sube { from { translate: 0 100%; } }
+@keyframes acerca { from { scale: 1.18; } to { scale: 1; } }
+@keyframes flota { 50% { translate: 0 -2vmin; } }
+@keyframes gira { to { rotate: 1turn; } }
+@keyframes cae { from { opacity: 0; translate: 0 -30vh; } }
+@keyframes pega { from { opacity: 0; scale: 2.2; } }
+@keyframes avanza { from { scale: 0 1; } }
+@media (prefers-reduced-motion: reduce) { .lamina, .lamina * { animation: none !important; } .controles { transition: none; } }
