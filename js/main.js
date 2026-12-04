@@ -11,7 +11,8 @@ for (const c of new Set(PRODUCTS.map((p) => p.category))) $('category').add(new 
 
 function render() {
   const found = filterProducts(PRODUCTS, $('search').value, $('category').value);
-  $('count').textContent = found.length ? `${found.length} producto(s)` : 'Sin resultados. Escríbenos y lo diseñamos.';
+  $('count').textContent = found.length ? `${found.length} ${found.length === 1 ? 'producto' : 'productos'}` : 'Sin resultados. Escríbenos y lo diseñamos.';
+  $('none').hidden = found.length > 0;
   $('products').replaceChildren(...found.map((p) => {
     const card = el('article', { className: 'card' });
     const button = toWhatsApp(el('a', { className: 'btn', textContent: 'Cotizar' }), `Hola, quiero cotizar: ${p.name}`);
