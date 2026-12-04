@@ -131,7 +131,7 @@ figcaption { padding: .5rem .65rem; font-size: .9rem; font-weight: 600; line-hei
 /* ---------- formularios ---------- */
 label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; font-weight: 600; }
 input, select, textarea { width: 100%; min-height: 46px; padding: .5rem .75rem; border: 1px solid #7c87a6; border-radius: 10px; background: var(--blanco); color: var(--marino); font: inherit; }
-.filtros { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: .75rem; max-width: 640px; margin-bottom: .75rem; }
+.filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: .75rem; max-width: 640px; margin-bottom: .75rem; }
 .formulario { display: grid; gap: .9rem; padding: 1.25rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--blanco); }
 .formulario .btn { justify-content: center; }
 .par { display: flex; flex-wrap: wrap; gap: .9rem; }
