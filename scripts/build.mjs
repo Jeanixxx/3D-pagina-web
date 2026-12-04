@@ -34,6 +34,7 @@ const blocks = {
   productos: listHTML(PRODUCTS),
   destacados: [...impresos.slice(0, 2), ...laser.slice(0, 2)].map(cardHTML).join('\n'),
   laser: listHTML(laser),
+  stickers: listHTML(PRODUCTS.filter((p) => p.category === 'Stickers')),
   categorias: [...new Set(PRODUCTS.map((p) => p.category))].map((c) => `<option>${c}</option>`).join(''),
 };
 
@@ -45,7 +46,8 @@ for (const file of readdirSync('src/pages')) {
 }
 
 for (const p of PRODUCTS) {
-  const precio = p.category === 'Corte láser' ? 'Precio según tamaño, material y diseño.' : 'Precio según tamaño, material y tiempo de impresión.';
+  const factor = { 'Corte láser': 'diseño', Stickers: 'cantidad' }[p.category] ?? 'tiempo de impresión';
+  const precio = `Precio según tamaño, material y ${factor}.`;
   const relacionados = PRODUCTS.filter((o) => o !== p).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 4);
   page(`producto-${p.slug}.html`, `${p.name} | Filament Studio`, p.description, `
 <section class="wrap partes">

@@ -7,7 +7,7 @@ const $ = (id) => document.getElementById(id);
 const menu = $('menu');
 const closeMenu = () => menu.togglePopover?.(false);
 addEventListener('pagehide', closeMenu);
-matchMedia('(min-width: 760px)').addEventListener('change', closeMenu);
+matchMedia('(min-width: 900px)').addEventListener('change', closeMenu);
 document.querySelector('.cabecera').addEventListener('focusout', (e) => {
   if (e.relatedTarget && !e.relatedTarget.closest('.cabecera')) closeMenu();
 });

@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join, extname, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const SIZES = { small: [360, 740, true], mid: [600, 900, true], phone: [390, 844, true], tablet: [820, 1180, true], desktop: [1440, 900, false] };
+const SIZES = { small: [360, 740, true], mid: [600, 900, true], narrow: [900, 700, false], phone: [390, 844, true], tablet: [820, 1180, true], desktop: [1440, 900, false] };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
 const BROWSERS = [
   process.env.BROWSER_PATH,

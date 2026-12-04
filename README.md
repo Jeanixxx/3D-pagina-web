@@ -14,6 +14,7 @@ Fotos reales en `assets/trabajos/` (sin datos de ubicación), imágenes ilustrat
 - `js/data.js`: número de WhatsApp y productos (cada producto genera su página)
 - `css/styles.css`: diseño; los colores de la marca están arriba en `:root`
 - `assets/marca/`: letras, dragón de portada, icono e imagen para compartir (recortes de `LOGO.PNG`)
+- `assets/stickers/`: muestras dibujadas (no son fotos); cámbialas por fotos de stickers reales
 - `assets/tarjetas/`: tarjetas digitales de la página Contacto
 - `assets/`: además, tipografía Bricolage Grotesque (licencia en `assets/fonts/OFL.txt`)
 - `scripts/`: compilación (`build.mjs`) y revisiones (`check.mjs`)
