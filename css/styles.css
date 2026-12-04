@@ -84,11 +84,12 @@ section.angosto { max-width: 760px; }
 .lineas span { position: absolute; inset: auto 0 0; padding: 2rem 1rem .85rem; background: linear-gradient(transparent, #07172ef2); font: 700 1.2rem/1.2 Display, system-ui, sans-serif; }
 
 /* ---------- listas: productos, galería, filas ---------- */
-/* 9rem: dos columnas en celular; una sola si la persona agranda la letra. */
-.productos, .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: .75rem; }
+/* Máximo dos columnas hasta 699px (así cuadra la última casilla); una sola si la persona agranda la letra. */
+.productos, .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(9rem, 50% - .375rem)), 1fr)); gap: .75rem; }
 .otro { display: grid; place-content: center; gap: .25rem; grid-column: 1 / -1; min-height: 7rem; padding: 1rem; border: 2px dashed var(--morado); border-radius: var(--radio); text-align: center; font-weight: 600; text-decoration: none; }
 .otro b { color: var(--marino); }
 .producto:nth-child(2n+1) + .otro { grid-column: auto; }
+.producto, figcaption { overflow-wrap: anywhere; }
 .producto { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--blanco); color: var(--marino); }
 .producto > img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #e9edf6; }
 .producto h3 { margin: .65rem .75rem .25rem; font-size: 1rem; }
@@ -113,7 +114,7 @@ section.angosto { max-width: 760px; }
 .saltos a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid var(--linea); border-radius: 999px; background: var(--blanco); color: var(--marino); font-weight: 600; text-decoration: none; }
 dialog { width: min(720px, 100% - 1.5rem); max-height: calc(100% - 1.5rem); padding: .75rem; border: 0; border-radius: var(--radio); background: var(--blanco); }
 dialog::backdrop { background: #07172ee6; }
-dialog img { width: 100%; height: 68vh; object-fit: contain; background: var(--marino); border-radius: 10px; }
+dialog img { width: 100%; height: min(68vh, 100vh - 9rem); object-fit: contain; background: var(--marino); border-radius: 10px; }
 dialog p { margin: .5rem 0; font-weight: 700; }
 dialog form { display: flex; flex-wrap: wrap; gap: .5rem; }
 figcaption { padding: .5rem .65rem; font-size: .9rem; font-weight: 600; line-height: 1.35; }
@@ -128,13 +129,14 @@ figcaption { padding: .5rem .65rem; font-size: .9rem; font-weight: 600; line-hei
 .pasos li::before { content: counter(paso); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--naranja); color: var(--marino); font-weight: 800; }
 
 /* ---------- formularios ---------- */
-label { display: grid; gap: .25rem; font-weight: 600; }
+label { display: grid; grid-template-columns: minmax(0, 1fr); gap: .25rem; font-weight: 600; }
 input, select, textarea { width: 100%; min-height: 46px; padding: .5rem .75rem; border: 1px solid #7c87a6; border-radius: 10px; background: var(--blanco); color: var(--marino); font: inherit; }
 .filtros { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: .75rem; max-width: 640px; margin-bottom: .75rem; }
 .formulario { display: grid; gap: .9rem; padding: 1.25rem; border: 1px solid var(--linea); border-radius: var(--radio); background: var(--blanco); }
 .formulario .btn { justify-content: center; }
-.par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
-.par > :first-child { grid-column: 1 / -1; }
+.par { display: flex; flex-wrap: wrap; gap: .9rem; }
+.par > * { flex: 1 1 5.5rem; min-width: 0; }
+.par > :first-child { flex-basis: 100%; }
 
 /* ---------- páginas ---------- */
 .partes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
@@ -171,8 +173,7 @@ details p { margin: 0 0 .9rem; }
   .producto:nth-child(n) + .otro { grid-column: 1 / -1; }
   .producto:nth-child(3n+1) + .otro { grid-column: span 2; }
   .producto:nth-child(3n+2) + .otro { grid-column: auto; }
-  .par { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .par > :first-child { grid-column: auto; }
+  .par > :first-child { flex-basis: 5.5rem; }
   .muestra > :nth-child(4) { display: none; }
   .lineas { grid-template-columns: repeat(3, 1fr); }
   .lineas img { aspect-ratio: 4 / 5; }
@@ -184,6 +185,7 @@ details p { margin: 0 0 .9rem; }
 }
 @media (min-width: 760px) {
   .marca img { height: 40px; }
+  .cabecera .wrap, #menu { flex-wrap: wrap; }
   .menu { display: none; }
   #menu { position: static; display: flex; max-height: none; align-items: center; gap: clamp(.9rem, 2.2vw, 2rem); padding: 0; background: none; box-shadow: none; overflow: visible; }
   #menu a:not(.btn) { padding: .5rem 0; border-bottom: 3px solid transparent; }

@@ -6,7 +6,7 @@ export const filterProducts = (products, query, category) =>
     const text = plain(`${p.name} ${p.category} ${p.description} ${p.keywords ?? ''}`);
     // Cada palabra por separado, sin plural ni género: "llaveros", "navideños" y "celular soporte" también encuentran.
     return (!category || p.category === category) &&
-      plain(query).split(/\s+/).filter(Boolean).every((w) => text.includes(w.length > 3 ? w.replace(/(es|s)$/, '').replace(/[ao]$/, '') : w));
+      plain(query).split(/\s+/).filter(Boolean).every((w) => text.includes(w.length > 3 ? w.replace(/(es|s)$/, '').replace(/(\w{3})[ao]$/, '$1') : w));
   });
 
 export const waLink = (number, message) => `https://wa.me/${number}?text=${encodeURIComponent(message)}`;

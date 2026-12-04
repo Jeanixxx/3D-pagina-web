@@ -36,7 +36,7 @@ Each line prints `ok` or `FALLA` with the screenshot path (default: `fs-shots` i
 It fails (exit 1) on horizontal overflow, broken images, uncaught JavaScript errors, an empty title, a `--click`
 selector that does not exist or an `--eval` that throws. **Open the screenshots**: a green run does not judge how the page looks.
 
-Extra size: `--sizes small` (360 px, a narrow phone).
+Extra sizes: `--sizes small,mid` (360 px narrow phone, 600 px between phone and tablet).
 
 Product pages are not in the default list. Name them: `--pages producto-maceta`.
 
@@ -52,6 +52,7 @@ Open http://localhost:8000, stop with Ctrl-C.
 - Edge headless does not go as narrow as a phone with `--window-size`. The driver emulates the device instead.
 - `scripts/check.mjs` treats any unknown link scheme as a broken file path. `https:` and `mailto:` are allowed; add others there.
 - `404.html` has a fixed `<base>` for GitHub Pages, so it shows broken locally. Check it only with `--url`.
+- The driver turns on focus emulation; without it headless pages fire no focus events.
 - Never edit `_site/`; every build deletes it.
 - Pushing to `main` publishes. Confirm the run in the GitHub **Actions** tab, then use `--url`.
 
