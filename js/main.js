@@ -22,8 +22,11 @@ if (search) {
 
 const form = $('cotizar');
 if (form) {
-  const wanted = PRODUCTS.find((p) => p.slug === new URLSearchParams(location.search).get('producto'));
+  const params = new URLSearchParams(location.search);
+  const wanted = PRODUCTS.find((p) => p.slug === params.get('producto'));
+  const idea = params.get('idea');
   if (wanted) form.elements.pieza.value = wanted.name;
+  else if (idea) form.elements.pieza.value = `Algo como: ${idea}`;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const url = waLink(WHATSAPP, quoteMessage(Object.fromEntries(new FormData(form))));
@@ -37,4 +40,22 @@ if (form) {
 
 for (const card of document.querySelectorAll('.tarjeta')) {
   card.addEventListener('click', () => card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') !== 'true'));
+}
+
+// Sin JavaScript, el enlace abre la foto; con él, se ve ampliada sin salir de la página.
+const viewer = $('visor');
+if (viewer) {
+  let photo;
+  for (const link of document.querySelectorAll('.ampliar')) {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const title = link.querySelector('img').alt;
+      photo ??= viewer.insertBefore(new Image(), viewer.firstChild);
+      Object.assign(photo, { src: link.href, alt: title });
+      viewer.querySelector('p').textContent = title;
+      viewer.querySelector('.btn').href = `cotizar.html?idea=${encodeURIComponent(title)}`;
+      viewer.showModal();
+    });
+  }
+  viewer.addEventListener('click', (e) => { if (e.target === viewer) viewer.close(); });
 }
