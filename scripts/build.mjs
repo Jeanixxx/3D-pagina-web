@@ -33,7 +33,7 @@ const impresos = PRODUCTS.filter((p) => p.category !== 'Corte láser');
 const packageCard = (p) => `<article class="paquete">
   <h3>${p.name}</h3>
   <p>${p.ideal}</p>
-  <dl>${p.items.map((item, i) => `<dt>${MACHINES[i]}</dt><dd>${item}</dd>`).join('')}</dl>
+  <dl>${p.items.map((item, i) => `<div data-maquina="${i}"><dt>${MACHINES[i]}</dt><dd>${item}</dd></div>`).join('')}</dl>
   <a class="btn" href="cotizar.html?paquete=${p.slug}">Cotizar ${p.name}</a>
 </article>`;
 const groups = [...new Set(PACKAGES.map((p) => p.group))];
@@ -46,6 +46,7 @@ const saltos = groups.map((g, i) => `<a href="paquetes.html#grupo-${i + 1}">${g}
 const blocks = {
   paquetes,
   saltos,
+  maquinas: MACHINES.map((m, i) => `<li data-maquina="${i}">${m}</li>`).join(''),
   productos: listHTML(PRODUCTS),
   destacados: [...impresos.slice(0, 2), ...laser.slice(0, 2)].map(cardHTML).join('\n'),
   laser: listHTML(laser),
