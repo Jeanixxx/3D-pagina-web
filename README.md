@@ -6,6 +6,8 @@ Dirección: https://jeanixxx.github.io/3D-pagina-web/
 
 Incluye impresión 3D y corte láser (categoría "Corte láser" en `js/data.js`).
 
+Fotos reales en `assets/trabajos/` (sin datos de ubicación), imágenes ilustrativas en `assets/canva/`.
+
 ## Estructura
 - `src/layout.html`: encabezado y pie comunes
 - `src/pages/`: contenido de cada página

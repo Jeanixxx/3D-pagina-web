@@ -18,7 +18,7 @@ export const cardHTML = (p) => `<article class="producto">
   <img src="${esc(p.image)}" alt="" width="400" height="400" loading="lazy">
   <h3><a href="producto-${esc(p.slug)}.html">${esc(p.name)}</a></h3>
   <p>${esc(p.description)}</p>
-  <span class="ver" aria-hidden="true">Ver y cotizar</span>
+${p.ilustrativa ? '  <small>Imagen ilustrativa</small>\n' : ''}  <span class="ver" aria-hidden="true">Ver y cotizar</span>
 </article>`;
 
 export const quoteMessage = ({ nombre, pieza, color, cantidad, detalles }) =>

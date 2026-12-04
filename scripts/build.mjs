@@ -41,13 +41,14 @@ for (const p of PRODUCTS) {
   const relacionados = PRODUCTS.filter((o) => o !== p).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 3);
   page(`producto-${p.slug}.html`, `${p.name} | Filament Studio`, p.description, `
 <section class="wrap partes">
-  <img src="${p.image}" alt="Imagen de referencia: ${p.name}" width="400" height="400">
+  <img src="${p.image}" alt="Imagen ilustrativa: ${p.name}" width="400" height="400">
   <div>
     <p class="migas"><a href="catalogo.html">Catálogo</a> / ${p.category}</p>
     <h1>${p.name}</h1>
     <p>${p.description}</p>
     <ul>${p.details.map((d) => `<li>${d}</li>`).join('')}</ul>
     <p>${precio}</p>
+    ${p.ilustrativa ? '<p><small>La imagen es ilustrativa; tu pieza puede verse distinta.</small></p>' : ''}
     <p class="acciones"><a class="btn" href="cotizar.html?producto=${p.slug}">Cotizar este producto</a>
     <a href="${waLink(WHATSAPP, `Hola, quiero cotizar: ${p.name}`)}">Preguntar por WhatsApp</a></p>
   </div>

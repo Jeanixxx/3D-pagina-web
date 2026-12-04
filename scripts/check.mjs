@@ -23,7 +23,7 @@ for (const file of pages) {
   all += html;
   assert(!html.includes('{{'), `${file}: marcador sin reemplazar`);
   assert.equal(html.match(/<h1[ >]/g)?.length, 1, `${file}: debe tener un solo h1`);
-  for (const [, url] of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
+  for (const [, url] of html.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)) {
     if (url.startsWith('https://') || url === '/3D-pagina-web/') continue;
     const [path, hash] = url.split('#');
     const target = path.split('?')[0] || file;
