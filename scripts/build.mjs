@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync, cpSync } from 'node:fs';
 import { PRODUCTS, WHATSAPP, PACKAGES, MACHINES } from '../js/data.js';
 import { cardHTML, listHTML, waLink } from '../js/catalog.js';
+import { presentacion } from './presentacion.mjs';
 
 const BASE = '/3D-pagina-web/';
 const layout = readFileSync('src/layout.html', 'utf8');
@@ -84,4 +85,5 @@ for (const p of PRODUCTS) {
   <div class="productos">${relacionados.map(cardHTML).join('')}</div>
 </section>`);
 }
+writeFileSync('_site/presentacion.html', presentacion);
 console.log('Sitio generado en _site/');

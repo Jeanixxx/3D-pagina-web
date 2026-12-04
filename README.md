@@ -20,6 +20,10 @@ Fotos reales en `assets/trabajos/` (sin datos de ubicación), imágenes ilustrat
 - `scripts/`: compilación (`build.mjs`) y revisiones (`check.mjs`)
 - `.claude/skills/run-3d-pagina-web/`: abre el sitio, lo revisa y lo fotografía en celular, tableta y computadora
 
+## Modo presentación (bazares)
+Abre `presentacion.html` (enlace en el pie de página) y pulsa **Pantalla completa**. Antes de quedarte sin internet,
+deja pasar una vuelta completa y no recargues la página. Las diapositivas se editan en `scripts/presentacion.mjs`.
+
 ## Temporada navideña
 La portada usa el dragón con gorro. En enero, en `src/pages/index.html` cambia `assets/marca/portada.webp` por
 `assets/mascota.webp` y ajusta el texto `alt`. El icono de pestaña y la imagen para compartir también llevan gorro.
