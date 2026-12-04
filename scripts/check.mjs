@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { PRODUCTS, WHATSAPP } from '../js/data.js';
+import { PRODUCTS, WHATSAPP, PACKAGES, MACHINES } from '../js/data.js';
 import { filterProducts, waLink, cardHTML, quoteMessage } from '../js/catalog.js';
 
 for (const f of readdirSync('js')) execFileSync(process.execPath, ['--check', `js/${f}`]);
@@ -14,6 +14,9 @@ for (const p of PRODUCTS) {
   assert.match(p.slug, /^[a-z0-9-]+$/);
   assert(p.image.startsWith('assets/') && existsSync(`_site/${p.image}`), `Falta imagen: ${p.image}`);
 }
+
+assert.equal(new Set(PACKAGES.map((p) => p.slug)).size, PACKAGES.length, 'Hay paquetes repetidos');
+for (const p of PACKAGES) assert.equal(p.items.filter(Boolean).length, MACHINES.length, `${p.name}: falta una máquina`);
 
 const pages = readdirSync('_site').filter((f) => f.endsWith('.html'));
 const main = readFileSync('js/main.js', 'utf8');

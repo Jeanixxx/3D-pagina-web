@@ -1,6 +1,6 @@
 // Arma el sitio en _site/ uniendo src/layout.html con cada página: node scripts/build.mjs
 import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync, cpSync } from 'node:fs';
-import { PRODUCTS, WHATSAPP } from '../js/data.js';
+import { PRODUCTS, WHATSAPP, PACKAGES, MACHINES } from '../js/data.js';
 import { cardHTML, listHTML, waLink } from '../js/catalog.js';
 
 const BASE = '/3D-pagina-web/';
@@ -30,7 +30,22 @@ function page(file, title, description, content) {
 const laser = PRODUCTS.filter((p) => p.category === 'Corte láser');
 const impresos = PRODUCTS.filter((p) => p.category !== 'Corte láser');
 
+const packageCard = (p) => `<article class="paquete">
+  <h3>${p.name}</h3>
+  <p>${p.ideal}</p>
+  <dl>${p.items.map((item, i) => `<dt>${MACHINES[i]}</dt><dd>${item}</dd>`).join('')}</dl>
+  <a class="btn" href="cotizar.html?paquete=${p.slug}">Cotizar ${p.name}</a>
+</article>`;
+const groups = [...new Set(PACKAGES.map((p) => p.group))];
+const paquetes = groups.map((g, i) => `<section class="wrap" id="grupo-${i + 1}">
+  <h2>${g}</h2>
+  <div class="paquetes">${PACKAGES.filter((p) => p.group === g).map(packageCard).join('\n')}</div>
+</section>`).join('\n');
+const saltos = groups.map((g, i) => `<a href="paquetes.html#grupo-${i + 1}">${g}</a>`).join('');
+
 const blocks = {
+  paquetes,
+  saltos,
   productos: listHTML(PRODUCTS),
   destacados: [...impresos.slice(0, 2), ...laser.slice(0, 2)].map(cardHTML).join('\n'),
   laser: listHTML(laser),

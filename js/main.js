@@ -1,4 +1,4 @@
-import { WHATSAPP, PRODUCTS } from './data.js';
+import { WHATSAPP, PRODUCTS, PACKAGES, MACHINES } from './data.js';
 import { filterProducts, waLink, listHTML, quoteMessage } from './catalog.js';
 
 const $ = (id) => document.getElementById(id);
@@ -34,8 +34,12 @@ if (form) {
   const params = new URLSearchParams(location.search);
   const wanted = PRODUCTS.find((p) => p.slug === params.get('producto'));
   const idea = params.get('idea');
-  if (wanted) form.elements.pieza.value = wanted.name;
-  else if (idea) form.elements.pieza.value = `Algo como: ${idea}`;
+  const pack = PACKAGES.find((p) => p.slug === params.get('paquete'));
+  if (pack) {
+    form.elements.pieza.value = `Paquete ${pack.name}`;
+    form.elements.detalles.value = pack.items.map((item, i) => `${MACHINES[i]}: ${item}`).join('\n');
+  } else if (wanted) form.elements.pieza.value = wanted.name;
+  else if (idea) form.elements.pieza.value = params.has('foto') ? `Algo como: ${idea}` : idea;
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const url = waLink(WHATSAPP, quoteMessage(Object.fromEntries(new FormData(form))));
@@ -66,7 +70,7 @@ if (viewer) {
       photo = viewer.insertBefore(new Image(), viewer.firstChild);
       Object.assign(photo, { src: link.href, alt: title });
       viewer.querySelector('p').textContent = title;
-      viewer.querySelector('.btn').href = `cotizar.html?idea=${encodeURIComponent(title)}`;
+      viewer.querySelector('.btn').href = `cotizar.html?foto=1&idea=${encodeURIComponent(title)}`;
       viewer.showModal();
     });
   }

@@ -142,6 +142,13 @@ input, select, textarea { width: 100%; min-height: 46px; padding: .5rem .75rem; 
 .usos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
 .usos li { padding: 1rem; border: 1px solid var(--linea); border-top: 4px solid var(--naranja); border-radius: var(--radio); background: var(--blanco); }
 .usos b { display: block; margin-bottom: .25rem; }
+.paquetes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.paquete { display: flex; flex-direction: column; padding: 1.25rem; border: 1px solid var(--linea); border-top: 6px solid var(--naranja); border-radius: var(--radio); background: var(--blanco); }
+.paquete h3 { font-size: 1.5rem; }
+.paquete dl { margin: 0 0 1.25rem; }
+.paquete dt { margin-top: .75rem; color: var(--morado); font-size: .85rem; font-weight: 700; }
+.paquete dd { margin: 0; }
+.paquete .btn { justify-content: center; margin-top: auto; }
 .partes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .partes > img { width: 100%; max-width: 440px; justify-self: center; border-radius: var(--radio); }
 .lateral { display: none; }

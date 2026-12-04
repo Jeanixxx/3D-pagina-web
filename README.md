@@ -11,7 +11,7 @@ Fotos reales en `assets/trabajos/` (sin datos de ubicación), imágenes ilustrat
 ## Estructura
 - `src/layout.html`: encabezado y pie comunes
 - `src/pages/`: contenido de cada página
-- `js/data.js`: número de WhatsApp y productos (cada producto genera su página)
+- `js/data.js`: número de WhatsApp, productos (cada uno genera su página) y paquetes (`PACKAGES`)
 - `css/styles.css`: diseño; los colores de la marca están arriba en `:root`
 - `assets/marca/`: letras, dragón de portada, icono e imagen para compartir (recortes de `LOGO.PNG`)
 - `assets/stickers/`: muestras dibujadas (no son fotos); cámbialas por fotos de stickers reales

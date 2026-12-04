@@ -24,3 +24,21 @@ export const PRODUCTS = [
   { slug: 'laser-portavasos', name: 'Portavasos hexagonal', category: 'Corte láser', description: 'Con texto y marco grabados.', details: ['Dinos el texto y cuántos necesitas'], image: 'assets/laser-portavasos.svg', nota: 'Diseño de muestra' },
   { slug: 'laser-letrero', name: 'Letrero de puerta', category: 'Corte láser', description: 'Con el nombre de tu familia o negocio.', details: ['Dinos el texto y la medida'], image: 'assets/laser-letrero.svg', nota: 'Diseño de muestra' },
 ];
+
+// Paquetes: cada uno combina las cuatro máquinas. `items` va en el mismo orden que MACHINES.
+export const MACHINES = ['Plóter', 'Láser', 'Impresión 3D', 'Resina'];
+
+export const PACKAGES = [
+  { slug: 'presentate', name: 'Preséntate', group: 'Marca personal', ideal: 'Para darte a conocer y entregar algo tuyo.',
+    items: ['50 stickers con tu logo o usuario', '5 llaveros grabados con tu marca', '1 soporte para celular con tu nombre', '1 figura pequeña de tu logo o mascota'] },
+  { slug: 'creador', name: 'Creador', group: 'Marca personal', ideal: 'Para quien crea contenido o vende en ferias.',
+    items: ['100 stickers en dos diseños', '10 llaveros grabados y 1 letrero con tu usuario de redes', '1 soporte para grabar con el celular y 1 letrero 3D de mesa con tu nombre', '1 figura de tu personaje o mascota'] },
+  { slug: 'arranque', name: 'Arranque', group: 'Emprendimientos y negocios', ideal: 'Para empezar a vender con imagen propia.',
+    items: ['100 etiquetas para empaque', '1 letrero con código QR a tu WhatsApp o redes', '1 exhibidor para tus productos o tarjetas', '5 llaveros con tu logo'] },
+  { slug: 'mostrador', name: 'Mostrador', group: 'Emprendimientos y negocios', ideal: 'Para un local o empresa que quiere promocionarse.',
+    items: ['300 stickers y etiquetas', '1 letrero del negocio, 1 letrero con QR y 30 llaveros publicitarios', '2 exhibidores para mostrador', '10 piezas promocionales con tu logo'] },
+  { slug: 'recuerdos', name: 'Recuerdos', group: 'Eventos', ideal: 'Para cumpleaños, XV años, bautizos y reuniones.',
+    items: ['30 stickers con nombre y fecha', '30 recuerdos grabados', '1 base para la mesa de recuerdos', '1 figura para el pastel'] },
+  { slug: 'celebracion', name: 'Celebración completa', group: 'Eventos', ideal: 'Para bodas y eventos grandes o de empresa.',
+    items: ['100 stickers o etiquetas del evento', '100 recuerdos grabados y 1 letrero de bienvenida', '10 números de mesa', '1 figura central para el pastel o la mesa principal'] },
+];
