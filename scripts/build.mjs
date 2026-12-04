@@ -25,6 +25,7 @@ function page(file, title, description, content) {
 const blocks = {
   productos: PRODUCTS.map(cardHTML).join('\n'),
   destacados: PRODUCTS.slice(0, 4).map(cardHTML).join('\n'),
+  laser: PRODUCTS.filter((p) => p.category === 'Corte láser').map(cardHTML).join('\n'),
   categorias: [...new Set(PRODUCTS.map((p) => p.category))].map((c) => `<option>${c}</option>`).join(''),
 };
 
@@ -36,6 +37,8 @@ for (const file of readdirSync('src/pages')) {
 }
 
 for (const p of PRODUCTS) {
+  const precio = p.category === 'Corte láser' ? 'Precio según tamaño, material y diseño.' : 'Precio según tamaño, material y tiempo de impresión.';
+  const relacionados = PRODUCTS.filter((o) => o !== p).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 3);
   page(`producto-${p.slug}.html`, `${p.name} | Filament Studio`, p.description, `
 <section class="wrap partes">
   <img src="${p.image}" alt="Imagen de referencia: ${p.name}" width="400" height="400">
@@ -44,14 +47,14 @@ for (const p of PRODUCTS) {
     <h1>${p.name}</h1>
     <p>${p.description}</p>
     <ul>${p.details.map((d) => `<li>${d}</li>`).join('')}</ul>
-    <p>Precio según tamaño, material y tiempo de impresión.</p>
+    <p>${precio}</p>
     <p class="acciones"><a class="btn" href="cotizar.html?producto=${p.slug}">Cotizar este producto</a>
     <a href="${waLink(WHATSAPP, `Hola, quiero cotizar: ${p.name}`)}">Preguntar por WhatsApp</a></p>
   </div>
 </section>
 <section class="wrap">
   <h2>También te puede interesar</h2>
-  <div class="productos">${PRODUCTS.filter((o) => o !== p).slice(0, 3).map(cardHTML).join('')}</div>
+  <div class="productos">${relacionados.map(cardHTML).join('')}</div>
 </section>`);
 }
 console.log('Sitio generado en _site/');

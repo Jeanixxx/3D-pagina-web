@@ -4,6 +4,8 @@ Sitio de varias páginas para un negocio de impresión 3D en Tuxtla Gutiérrez, 
 
 Dirección: https://jeanixxx.github.io/3D-pagina-web/
 
+Incluye impresión 3D y corte láser (categoría "Corte láser" en `js/data.js`).
+
 ## Estructura
 - `src/layout.html`: encabezado y pie comunes
 - `src/pages/`: contenido de cada página

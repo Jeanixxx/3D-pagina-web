@@ -65,7 +65,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
 footer a{color:var(--cian)}
 @media (max-width:860px){
   header .wrap{flex-wrap:wrap;gap:.3rem;justify-content:space-between}
-  nav{order:3;display:grid;grid-template-columns:repeat(3,1fr);width:100%;margin:0;gap:0 .5rem;text-align:center}
+  nav{order:3;display:grid;grid-template-columns:repeat(4,1fr);width:100%;margin:0;gap:0 .5rem;text-align:center}
   .marca{font-size:1.1rem}header .btn{min-height:44px;padding:.4rem 1rem}
   .partes>img{max-width:420px;justify-self:center}
   .portada .wrap,.partes{grid-template-columns:1fr;gap:1.5rem}
