@@ -1,6 +1,6 @@
 // Sirve _site/, lo abre en Edge/Chrome sin ventana y revisa + fotografía cada página. Sin dependencias.
 // node .claude/skills/run-3d-pagina-web/driver.mjs [--pages index,contacto] [--sizes phone,tablet,desktop]
-//   [--click ".tarjeta"] [--url https://.../] [--out carpeta]
+//   [--click ".tarjeta"] [--eval "expresión"] [--url https://.../] [--out carpeta]
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir, mkdtemp, rm } from 'node:fs/promises';
 import { existsSync, readdirSync } from 'node:fs';
@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join, extname, resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
 
-const SIZES = { phone: [390, 844, true], tablet: [820, 1180, true], desktop: [1440, 900, false] };
+const SIZES = { small: [360, 740, true], phone: [390, 844, true], tablet: [820, 1180, true], desktop: [1440, 900, false] };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp4': 'video/mp4', '.woff2': 'font/woff2' };
 const BROWSERS = [
   process.env.BROWSER_PATH,
@@ -21,7 +21,7 @@ const BROWSERS = [
 
 const { values: args } = parseArgs({ options: {
   pages: { type: 'string' }, sizes: { type: 'string', default: 'phone,tablet,desktop' },
-  click: { type: 'string' }, url: { type: 'string' }, out: { type: 'string', default: join(tmpdir(), 'fs-shots') },
+  click: { type: 'string' }, eval: { type: 'string' }, url: { type: 'string' }, out: { type: 'string', default: join(tmpdir(), 'fs-shots') },
 } });
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -70,7 +70,11 @@ try {
     pending.set(++id, (m) => (m.error ? fail(new Error(`${method}: ${m.error.message}`)) : ok(m.result)));
     ws.send(JSON.stringify({ id, method, params }));
   });
-  const evaluate = async (expression) => (await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result.value;
+  const evaluate = async (expression) => {
+    const { result, exceptionDetails } = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+    return result.value;
+  };
   await send('Page.enable');
   await send('Runtime.enable');
   await mkdir(args.out, { recursive: true });
@@ -98,7 +102,11 @@ try {
         const found = await evaluate(`(() => { const e = document.querySelector(${JSON.stringify(args.click)}); e?.click(); return !!e; })()`);
         if (!found) errors.push(`No existe ${args.click}`);
       }
-      await wait(2800); // deja terminar la animación de portada
+      if (args.eval) {
+        try { console.log(`eval ${size} ${page}: ${JSON.stringify(await evaluate(args.eval))}`); }
+        catch (e) { errors.push(e.message); }
+      }
+      await wait(900); // deja terminar transiciones
       const { cssContentSize } = await send('Page.getLayoutMetrics');
       const shot = await send('Page.captureScreenshot', { captureBeyondViewport: true, clip: { x: 0, y: 0, width, height: Math.ceil(cssContentSize.height), scale: 1 } });
       const file = join(args.out, `${size}-${page}.png`);

@@ -1,6 +1,6 @@
 # Rediseño de Filament Studio
 
-**Estado: propuesta, falta aprobación. No se ha cambiado la interfaz.**
+**Estado: aprobado el 2026-12-04 y construido.**
 
 ## Para qué
 La página se siente poco profesional. Debe verse como el mismo negocio que el logo y las tarjetas, y ser fácil de usar
@@ -77,10 +77,10 @@ Los pasos se publican juntos al final, para que nadie vea la página a medio cam
 ## Decisiones
 | Decisión | Propuesta | Estado |
 |---|---|---|
-| Estilo | A, marca del logo | pendiente |
-| Menú de 8 a 5 | como arriba | pendiente |
-| Fotos reales primero | sí | pendiente |
-| Tecnología | seguir con HTML, CSS y JS sin dependencias | propuesta |
+| Estilo | A, marca del logo | aprobado |
+| Menú de 8 a 5 | como arriba | aprobado |
+| Fotos reales primero | sí | aprobado |
+| Tecnología | seguir con HTML, CSS y JS sin dependencias | aprobado |
 
 ## A criterio de quien construye
 Tipografía (la actual u otra libre y autoalojada), espaciados, animaciones discretas con opción de movimiento reducido.
@@ -91,4 +91,4 @@ Tipografía (la actual u otra libre y autoalojada), espaciados, animaciones disc
 ## Avance
 | Paso | Estado |
 |---|---|
-| 1 a 6 | sin empezar |
+| 1 a 6 | hecho |

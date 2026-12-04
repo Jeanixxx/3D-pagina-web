@@ -30,6 +30,8 @@ for (const file of pages) {
     assert(!target.startsWith('/') && existsSync(`_site/${target}`), `${file}: ruta rota ${url}`);
     if (hash) assert(readFileSync(`_site/${target}`, 'utf8').includes(`id="${hash}"`), `${file}: ancla rota ${url}`);
   }
+  for (const [, path] of html.matchAll(/content="https:\/\/jeanixxx\.github\.io\/3D-pagina-web\/([^"]+)"/g))
+    assert(existsSync(`_site/${path}`), `${file}: falta la imagen para compartir ${path}`);
   for (const [, n] of html.matchAll(/wa\.me\/(\d+)/g)) assert.equal(n, WHATSAPP, `${file}: número distinto`);
   for (const [, n] of html.matchAll(/>(\+52[\d ]+)</g)) assert.equal(n.replace(/\D/g, ''), WHATSAPP, `${file}: número visible distinto`);
 }

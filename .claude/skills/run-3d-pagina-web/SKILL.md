@@ -26,12 +26,17 @@ node .claude/skills/run-3d-pagina-web/driver.mjs
 # some pages, some sizes, clicking an element before the screenshot
 node .claude/skills/run-3d-pagina-web/driver.mjs --pages contacto --sizes phone,desktop --click ".tarjeta"
 
+# run JavaScript in the page and print the result (open the mobile menu, then read its state)
+node .claude/skills/run-3d-pagina-web/driver.mjs --pages index --sizes phone --click ".menu" --eval "document.querySelector('#menu').matches(':popover-open')"
+
 # the published site (skips the build)
 node .claude/skills/run-3d-pagina-web/driver.mjs --url https://jeanixxx.github.io/3D-pagina-web/ --pages contacto
 ```
 Each line prints `ok` or `FALLA` with the screenshot path (default: `fs-shots` in the system temp folder; change with `--out`).
-It fails (exit 1) on horizontal overflow, broken images, uncaught JavaScript errors, an empty title or a `--click`
-selector that does not exist. **Open the screenshots**: a green run does not judge how the page looks.
+It fails (exit 1) on horizontal overflow, broken images, uncaught JavaScript errors, an empty title, a `--click`
+selector that does not exist or an `--eval` that throws. **Open the screenshots**: a green run does not judge how the page looks.
+
+Extra size: `--sizes small` (360 px, a narrow phone).
 
 Product pages are not in the default list. Name them: `--pages producto-maceta`.
 
@@ -42,9 +47,11 @@ python -m http.server 8000 -d _site
 Open http://localhost:8000, stop with Ctrl-C.
 
 ## Gotchas
+- Full-page shots draw `position: fixed` things (WhatsApp button) at the first screen's height, in the middle of the image.
 - `msedge --headless --screenshot` is not enough: lazy images come out blank at random. The driver forces them to load.
 - Edge headless does not go as narrow as a phone with `--window-size`. The driver emulates the device instead.
 - `scripts/check.mjs` treats any unknown link scheme as a broken file path. `https:` and `mailto:` are allowed; add others there.
+- `404.html` has a fixed `<base>` for GitHub Pages, so it shows broken locally. Check it only with `--url`.
 - Never edit `_site/`; every build deletes it.
 - Pushing to `main` publishes. Confirm the run in the GitHub **Actions** tab, then use `--url`.
 

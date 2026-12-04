@@ -10,6 +10,9 @@ rmSync('_site', { recursive: true, force: true });
 mkdirSync('_site');
 for (const dir of ['assets', 'css', 'js']) cpSync(dir, `_site/${dir}`, { recursive: true });
 
+// Láser y las fichas de producto pertenecen a "Productos" en el menú.
+const section = (file) => (file === 'laser.html' || file.startsWith('producto-') ? 'catalogo.html' : file);
+
 function page(file, title, description, content) {
   const values = {
     title, description, content, file,
@@ -18,14 +21,17 @@ function page(file, title, description, content) {
   };
   const html = layout
     .replace(/\{\{(\w+)\}\}/g, (all, key) => values[key] ?? all)
-    .replace(`<a href="${file}">`, `<a href="${file}" aria-current="page">`);
+    .replace(`<a href="${section(file)}">`, `<a href="${section(file)}" aria-current="${section(file) === file ? 'page' : 'true'}">`);
   writeFileSync(`_site/${file}`, html);
 }
 
+const laser = PRODUCTS.filter((p) => p.category === 'Corte láser');
+const impresos = PRODUCTS.filter((p) => p.category !== 'Corte láser');
+
 const blocks = {
   productos: PRODUCTS.map(cardHTML).join('\n'),
-  destacados: PRODUCTS.slice(0, 4).map(cardHTML).join('\n'),
-  laser: PRODUCTS.filter((p) => p.category === 'Corte láser').map(cardHTML).join('\n'),
+  destacados: [...impresos.slice(0, 2), ...laser.slice(0, 2)].map(cardHTML).join('\n'),
+  laser: laser.map(cardHTML).join('\n'),
   categorias: [...new Set(PRODUCTS.map((p) => p.category))].map((c) => `<option>${c}</option>`).join(''),
 };
 
@@ -38,12 +44,12 @@ for (const file of readdirSync('src/pages')) {
 
 for (const p of PRODUCTS) {
   const precio = p.category === 'Corte láser' ? 'Precio según tamaño, material y diseño.' : 'Precio según tamaño, material y tiempo de impresión.';
-  const relacionados = PRODUCTS.filter((o) => o !== p).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 3);
+  const relacionados = PRODUCTS.filter((o) => o !== p).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 4);
   page(`producto-${p.slug}.html`, `${p.name} | Filament Studio`, p.description, `
 <section class="wrap partes">
-  <img src="${p.image}" alt="Imagen ilustrativa: ${p.name}" width="400" height="400">
+  <img src="${p.image}" alt="Imagen ilustrativa: ${p.name}" width="900" height="900">
   <div>
-    <p class="migas"><a href="catalogo.html">Catálogo</a> / ${p.category}</p>
+    <p class="migas"><a href="catalogo.html">Productos</a> / ${p.category}</p>
     <h1>${p.name}</h1>
     <p>${p.description}</p>
     <ul>${p.details.map((d) => `<li>${d}</li>`).join('')}</ul>

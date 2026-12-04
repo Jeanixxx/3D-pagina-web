@@ -7,37 +7,52 @@
 <meta name="description" content="{{description}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
-<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<meta property="og:image" content="https://jeanixxx.github.io/3D-pagina-web/assets/marca/compartir.jpg">
+<meta name="theme-color" content="#07172e">
+<link rel="icon" href="assets/marca/icono.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/marca/icono-180.png">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 <a class="saltar" href="{{file}}#contenido">Saltar al contenido</a>
-<header>
+<header class="cabecera">
   <div class="wrap">
-    <a class="marca" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="34">Filament Studio</a>
-    <nav aria-label="Principal">
+    <a class="marca" href="index.html"><img src="assets/marca/letras.webp" alt="Filament Studio, inicio" width="774" height="133"></a>
+    <button type="button" class="menu" popovertarget="menu">Menú</button>
+    <nav id="menu" popover aria-label="Principal">
       <a href="index.html">Inicio</a>
-      <a href="catalogo.html">Catálogo</a>
-      <a href="laser.html">Láser</a>
+      <a href="catalogo.html">Productos</a>
       <a href="trabajos.html">Trabajos</a>
-      <a href="servicios.html">Servicios</a>
-      <a href="nosotros.html">Nosotros</a>
-      <a href="preguntas.html">Preguntas</a>
       <a href="contacto.html">Contacto</a>
+      <a class="btn" href="cotizar.html">Cotizar</a>
     </nav>
-    <a class="btn" href="cotizar.html">Cotizar</a>
   </div>
 </header>
 <main id="contenido">
 {{content}}
 </main>
-<footer>
+<footer class="pie">
   <div class="wrap">
-    <p><strong>Filament Studio</strong><br>Impresión 3D y corte láser en Tuxtla Gutiérrez, Chiapas</p>
-    <p><a href="catalogo.html">Catálogo</a><br><a href="laser.html">Corte láser</a><br><a href="cotizar.html">Cotizar</a><br><a href="preguntas.html">Preguntas</a></p>
-    <p>WhatsApp<br><a href="https://wa.me/529622582750">+52 962 258 2750</a><br><a href="https://www.instagram.com/filamentstudio_tux/">Instagram @filamentstudio_tux</a></p>
+    <div>
+      <img src="assets/marca/letras.webp" alt="Filament Studio" width="774" height="133">
+      <p>Dale vida a tus ideas, capa por capa.<br>Tuxtla Gutiérrez, Chiapas</p>
+    </div>
+    <nav aria-label="Explorar">
+      <a href="catalogo.html">Productos</a>
+      <a href="laser.html">Corte láser</a>
+      <a href="trabajos.html">Trabajos</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="preguntas.html">Preguntas</a>
+    </nav>
+    <nav aria-label="Contacto">
+      <a href="https://wa.me/529622582750">+52 962 258 2750</a>
+      <a href="https://www.instagram.com/filamentstudio_tux/">@filamentstudio_tux</a>
+      <a href="contacto.html">Tarjetas digitales</a>
+    </nav>
   </div>
 </footer>
+<a class="flotante" href="https://wa.me/529622582750?text=Hola%2C%20quiero%20cotizar%20una%20pieza.">WhatsApp</a>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
