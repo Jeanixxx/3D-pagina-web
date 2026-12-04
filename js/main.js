@@ -1,31 +1,36 @@
 import { WHATSAPP, PRODUCTS } from './data.js';
-import { filterProducts, waLink } from './catalog.js';
+import { filterProducts, waLink, cardHTML, quoteMessage } from './catalog.js';
 
 const $ = (id) => document.getElementById(id);
-const el = (tag, props) => Object.assign(document.createElement(tag), props);
-const toWhatsApp = (a, message) => Object.assign(a, { href: waLink(WHATSAPP, message), target: '_blank', rel: 'noopener' });
 
-document.querySelectorAll('[data-wa]').forEach((a) => toWhatsApp(a, a.dataset.wa));
-
-for (const c of new Set(PRODUCTS.map((p) => p.category))) $('category').add(new Option(c));
-
-function render() {
-  const found = filterProducts(PRODUCTS, $('search').value, $('category').value);
-  $('count').textContent = found.length ? `${found.length} ${found.length === 1 ? 'producto' : 'productos'}` : 'Sin resultados. Escríbenos y lo diseñamos.';
-  $('none').hidden = found.length > 0;
-  $('products').replaceChildren(...found.map((p) => {
-    const card = el('article', { className: 'card' });
-    const button = toWhatsApp(el('a', { className: 'btn', textContent: 'Cotizar' }), `Hola, quiero cotizar: ${p.name}`);
-    button.setAttribute('aria-label', `Cotizar ${p.name}`);
-    card.append(
-      el('img', { src: p.image, alt: '', width: 200, height: 200, loading: 'lazy' }),
-      el('h3', { textContent: p.name }),
-      el('p', { textContent: p.description }),
-      button);
-    return card;
-  }));
+const search = $('search');
+if (search) {
+  const category = $('category');
+  category.value = new URLSearchParams(location.search).get('categoria') ?? '';
+  if (category.selectedIndex < 0) category.value = '';
+  const render = () => {
+    const found = filterProducts(PRODUCTS, search.value, category.value);
+    $('count').textContent = found.length ? `${found.length} ${found.length === 1 ? 'producto' : 'productos'}` : 'Sin resultados. Escríbenos y lo diseñamos.';
+    $('none').hidden = found.length > 0;
+    $('products').innerHTML = found.map(cardHTML).join('');
+  };
+  search.addEventListener('input', render);
+  category.addEventListener('change', render);
+  $('filtros').addEventListener('submit', (e) => e.preventDefault());
+  render();
 }
 
-$('search').addEventListener('input', render);
-$('category').addEventListener('change', render);
-render();
+const form = $('cotizar');
+if (form) {
+  const wanted = PRODUCTS.find((p) => p.slug === new URLSearchParams(location.search).get('producto'));
+  if (wanted) form.elements.pieza.value = wanted.name;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const url = waLink(WHATSAPP, quoteMessage(Object.fromEntries(new FormData(form))));
+    // Con noopener, open() devuelve null aunque funcione; por eso queda el enlace visible.
+    window.open(url, '_blank', 'noopener');
+    $('enviado').hidden = false;
+    $('enviado').querySelector('a').href = url;
+  });
+  form.querySelector('button').disabled = false;
+}

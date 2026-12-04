@@ -1,0 +1,57 @@
+// Arma el sitio en _site/ uniendo src/layout.html con cada página: node scripts/build.mjs
+import { readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync, cpSync } from 'node:fs';
+import { PRODUCTS, WHATSAPP } from '../js/data.js';
+import { cardHTML, waLink } from '../js/catalog.js';
+
+const BASE = '/3D-pagina-web/';
+const layout = readFileSync('src/layout.html', 'utf8');
+
+rmSync('_site', { recursive: true, force: true });
+mkdirSync('_site');
+for (const dir of ['assets', 'css', 'js']) cpSync(dir, `_site/${dir}`, { recursive: true });
+
+function page(file, title, description, content) {
+  const values = {
+    title, description, content, file,
+    // La 404 se sirve desde cualquier ruta, así que necesita una base fija.
+    base: file === '404.html' ? `<base href="${BASE}">\n` : '',
+  };
+  const html = layout
+    .replace(/\{\{(\w+)\}\}/g, (all, key) => values[key] ?? all)
+    .replace(`<a href="${file}">`, `<a href="${file}" aria-current="page">`);
+  writeFileSync(`_site/${file}`, html);
+}
+
+const blocks = {
+  productos: PRODUCTS.map(cardHTML).join('\n'),
+  destacados: PRODUCTS.slice(0, 4).map(cardHTML).join('\n'),
+  categorias: [...new Set(PRODUCTS.map((p) => p.category))].map((c) => `<option>${c}</option>`).join(''),
+};
+
+for (const file of readdirSync('src/pages')) {
+  const source = readFileSync(`src/pages/${file}`, 'utf8');
+  const meta = (key) => source.match(new RegExp(`<!-- ${key}: (.*?) -->`))[1];
+  page(file, meta('title'), meta('description'),
+    source.replace(/<!--.*?-->\r?\n/g, '').replace(/\{\{(\w+)\}\}/g, (all, key) => blocks[key] ?? all));
+}
+
+for (const p of PRODUCTS) {
+  page(`producto-${p.slug}.html`, `${p.name} | Filament Studio`, p.description, `
+<section class="wrap partes">
+  <img src="${p.image}" alt="Imagen de referencia: ${p.name}" width="400" height="400">
+  <div>
+    <p class="migas"><a href="catalogo.html">Catálogo</a> / ${p.category}</p>
+    <h1>${p.name}</h1>
+    <p>${p.description}</p>
+    <ul>${p.details.map((d) => `<li>${d}</li>`).join('')}</ul>
+    <p>Precio según tamaño, material y tiempo de impresión.</p>
+    <p class="acciones"><a class="btn" href="cotizar.html?producto=${p.slug}">Cotizar este producto</a>
+    <a href="${waLink(WHATSAPP, `Hola, quiero cotizar: ${p.name}`)}">Preguntar por WhatsApp</a></p>
+  </div>
+</section>
+<section class="wrap">
+  <h2>También te puede interesar</h2>
+  <div class="productos">${PRODUCTS.filter((o) => o !== p).slice(0, 3).map(cardHTML).join('')}</div>
+</section>`);
+}
+console.log('Sitio generado en _site/');

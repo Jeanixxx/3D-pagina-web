@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{base}}<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="saltar" href="{{file}}#contenido">Saltar al contenido</a>
+<header>
+  <div class="wrap">
+    <a class="marca" href="index.html"><img src="assets/logo.svg" alt="" width="34" height="34">Filament Studio</a>
+    <nav aria-label="Principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="nosotros.html">Nosotros</a>
+      <a href="preguntas.html">Preguntas</a>
+      <a href="contacto.html">Contacto</a>
+    </nav>
+    <a class="btn" href="cotizar.html">Cotizar</a>
+  </div>
+</header>
+<main id="contenido">
+{{content}}
+</main>
+<footer>
+  <div class="wrap">
+    <p><strong>Filament Studio</strong><br>Impresión 3D en Tuxtla Gutiérrez, Chiapas</p>
+    <p><a href="catalogo.html">Catálogo</a><br><a href="cotizar.html">Cotizar</a><br><a href="preguntas.html">Preguntas</a></p>
+    <p>WhatsApp<br><a href="https://wa.me/529622582750">+52 962 258 2750</a></p>
+  </div>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
