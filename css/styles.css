@@ -81,3 +81,10 @@ figcaption{padding:.5rem .3rem 0;font-weight:600}
 .producto small{margin:0 .4rem .6rem;color:var(--gris)}
 .partes>img{max-height:560px;object-fit:cover;border-radius:2rem;padding:0}
 @media (max-width:860px){.galeria{grid-template-columns:1fr 1fr;gap:.6rem}nav{font-size:.82rem!important}}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:1.5rem}
+.tarjeta{display:block;width:100%;padding:0;border:0;border-radius:1rem;background:none;cursor:pointer;perspective:1200px}
+.tarjeta .caras{display:grid;transform-style:preserve-3d;transition:transform .6s}
+.tarjeta img{grid-area:1/1;width:100%;height:auto;aspect-ratio:2.75;object-fit:contain;background:#080b12;border-radius:1rem;backface-visibility:hidden}
+.tarjeta img+img{transform:rotateY(180deg)}
+.tarjeta[aria-pressed=true] .caras{transform:rotateY(180deg)}
+@media (prefers-reduced-motion:reduce){.tarjeta .caras{transition:none}}

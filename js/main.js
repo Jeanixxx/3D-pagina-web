@@ -34,3 +34,7 @@ if (form) {
   });
   form.querySelector('button').disabled = false;
 }
+
+for (const card of document.querySelectorAll('.tarjeta')) {
+  card.addEventListener('click', () => card.setAttribute('aria-pressed', card.getAttribute('aria-pressed') !== 'true'));
+}
